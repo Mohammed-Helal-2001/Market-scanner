@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntelliRadar - AI Intelligence</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; transition: all 0.3s; }
+        body.dark { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
+        body.dark .card, body.dark .navbar { background: rgba(30,30,50,0.95); color: white; }
+        body.dark input, body.dark textarea, body.dark select { background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.2); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .navbar { background: rgba(255,255,255,0.95); border-radius: 20px; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .logo { font-size: 1.5rem; font-weight: bold; display: flex; align-items: center; gap: 10px; }
+        .controls { display: flex; gap: 10px; }
+        .lang-btn, .theme-btn { padding: 8px 16px; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; background: #e0e0e0; }
+        .lang-btn.active { background: #667eea; color: white; }
+        .nav { display: flex; gap: 10px; margin-bottom: 25px; flex-wrap: wrap; }
+        .nav-btn { padding: 12px 25px; border: none; border-radius: 12px; cursor: pointer; background: rgba(255,255,255,0.2); color: white; font-weight: bold; }
+        .nav-btn.active { background: #667eea; }
+        .card { background: rgba(255,255,255,0.95); border-radius: 20px; padding: 30px; margin-bottom: 25px; }
+        .input-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; }
+        input, textarea, select { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 12px; font-size: 1rem; }
+        button { background: #667eea; color: white; border: none; padding: 12px 25px; border-radius: 12px; cursor: pointer; font-weight: bold; }
+        .btn-secondary { background: #aaa; }
+        .btn-success { background: #4ade80; color: #1a1a2e; }
+        .btn-more { background: #667eea; color: white; margin-top: 15px; width: 100%; }
+        .results { margin-top: 20px; }
+        .finding { background: rgba(102,126,234,0.1); padding: 18px; border-radius: 12px; margin-bottom: 15px; border-left: 4px solid #667eea; }
+        .company-card { background: rgba(102,126,234,0.1); padding: 12px 15px; border-radius: 12px; margin-bottom: 8px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 10px; }
+        .company-card:hover { background: rgba(102,126,234,0.2); transform: translateX(5px); }
+        .hidden { display: none; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .report-item { background: rgba(102,126,234,0.1); padding: 15px; border-radius: 12px; margin-bottom: 10px; cursor: pointer; }
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .stat-card { background: rgba(102,126,234,0.1); padding: 25px; border-radius: 12px; text-align: center; }
+        .stat-number { font-size: 2.5rem; font-weight: bold; color: #667eea; }
+        .loader { display: inline-block; width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.3); border-radius: 50%; border-top-color: white; animation: spin 0.6s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .flex-buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 15px; }
+        @media (max-width: 600px) { .navbar { flex-direction: column; gap: 15px; } }
+        [dir="rtl"] .finding { border-left: none; border-right: 4px solid #667eea; text-align: right; }
+        [dir="rtl"] .company-card:hover { transform: translateX(-5px); }
+        .company-number { font-weight: bold; color: #667eea; min-width: 35px; }
+        .companies-container { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 500px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="navbar">
+        <div class="logo"><span>🛸</span> <span id="appName">IntelliRadar</span></div>
+        <div class="controls">
+            <button class="lang-btn" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="ar">عربي</button>
+            <button class="theme-btn" id="themeToggle">🌙</button>
+        </div>
+    </div>
+    <div class="nav">
+        <button class="nav-btn active" data-tab="analyze" id="navAnalyze">🔍 Analyze</button>
+        <button class="nav-btn" data-tab="advanced" id="navAdvanced">🎯 Advanced Search</button>
+        <button class="nav-btn" data-tab="history" id="navHistory">📜 History</button>
+        <button class="nav-btn" data-tab="stats" id="navStats">📊 Stats</button>
+    </div>
+
+    <!-- Analyze Tab -->
+    <div id="analyze" class="tab-content active">
+        <div class="card">
+            <h2 id="mainHeading">🚀 AI Business Intelligence</h2>
+            <div class="input-group">
+                <label id="labelCompany">🏢 Company Name</label>
+                <input type="text" id="company" placeholder="e.g., Apple, Tesla">
+            </div>
+            <div class="input-group">
+                <label id="labelObjective">🎯 What do you want to know?</label>
+                <textarea id="objective" rows="3" placeholder="e.g., latest products, revenue"></textarea>
+            </div>
+            <button id="analyzeBtn">Start Analysis</button>
+            <button id="clearBtn" class="btn-secondary">Clear</button>
+        </div>
+        <div id="results" class="results hidden"></div>
+    </div>
+
+    <!-- Advanced Search Tab -->
+    <div id="advanced" class="tab-content">
+        <div class="card">
+            <h2 id="advancedHeading">🎯 Advanced Company Search</h2>
+            <div class="input-group">
+                <label id="labelIndustry">🏭 Industry / Sector</label>
+                <input type="text" id="industry" placeholder="e.g., pharmaceuticals, perfumes, technology">
+            </div>
+            <div class="input-group">
+                <label id="labelLocation">📍 Location / Country</label>
+                <input type="text" id="location" placeholder="e.g., Syria, Saudi Arabia, UAE">
+            </div>
+            <button id="advancedSearchBtn" class="btn-success">🔍 Search Companies</button>
+        </div>
+        <div id="advancedResults" class="results hidden"></div>
+    </div>
+
+    <!-- History Tab -->
+    <div id="history" class="tab-content">
+        <div class="card">
+            <h2 id="historyHeading">📜 Report History</h2>
+            <div id="reportsList">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Stats Tab -->
+    <div id="stats" class="tab-content">
+        <div class="card">
+            <h2 id="statsHeading">📊 System Statistics</h2>
+            <div id="statsList">Loading...</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const API = 'http://localhost:5000';
+    let currentTask = null;
+    let interval = null;
+    let lang = localStorage.getItem('lang') || 'en';
+    let theme = localStorage.getItem('theme') || 'light';
+    let currentReportId = null;
+    
+    // Pagination variables for advanced search
+    let currentIndustry = '';
+    let currentLocation = '';
+    let currentStart = 0;
+    let currentLimit = 10;
+    let allCompanies = [];
+    let hasMore = true;
+    let isLoading = false;
+
+    function applyLanguage() {
+        if (lang === 'ar') {
+            document.getElementById('appName').innerText = 'إنتيلي رادار';
+            document.getElementById('navAnalyze').innerHTML = '🔍 تحليل';
+            document.getElementById('navAdvanced').innerHTML = '🎯 بحث متقدم';
+            document.getElementById('navHistory').innerHTML = '📜 التاريخ';
+            document.getElementById('navStats').innerHTML = '📊 الإحصائيات';
+            document.getElementById('mainHeading').innerHTML = '🚀 ذكاء اصطناعي لتحليل الأعمال';
+            document.getElementById('advancedHeading').innerHTML = '🎯 بحث متقدم عن الشركات';
+            document.getElementById('labelCompany').innerHTML = '🏢 اسم الشركة';
+            document.getElementById('labelObjective').innerHTML = '🎯 ماذا تريد معرفة؟';
+            document.getElementById('labelIndustry').innerHTML = '🏭 المجال / القطاع';
+            document.getElementById('labelLocation').innerHTML = '📍 الموقع / الدولة';
+            document.getElementById('company').placeholder = 'مثال: Apple, Tesla';
+            document.getElementById('objective').placeholder = 'مثال: أحدث المنتجات، الإيرادات';
+            document.getElementById('industry').placeholder = 'مثال: أدوية، عطور، تكنولوجيا';
+            document.getElementById('location').placeholder = 'مثال: سوريا، السعودية، الإمارات';
+            document.getElementById('analyzeBtn').innerText = 'ابدأ التحليل';
+            document.getElementById('clearBtn').innerText = 'مسح';
+            document.getElementById('advancedSearchBtn').innerText = '🔍 ابحث عن شركات';
+            document.getElementById('historyHeading').innerHTML = '📜 تاريخ التقارير';
+            document.getElementById('statsHeading').innerHTML = '📊 إحصائيات النظام';
+            document.body.setAttribute('dir', 'rtl');
+            document.body.style.textAlign = 'right';
+        } else {
+            document.getElementById('appName').innerText = 'IntelliRadar';
+            document.getElementById('navAnalyze').innerHTML = '🔍 Analyze';
+            document.getElementById('navAdvanced').innerHTML = '🎯 Advanced Search';
+            document.getElementById('navHistory').innerHTML = '📜 History';
+            document.getElementById('navStats').innerHTML = '📊 Stats';
+            document.getElementById('mainHeading').innerHTML = '🚀 AI Business Intelligence';
+            document.getElementById('advancedHeading').innerHTML = '🎯 Advanced Company Search';
+            document.getElementById('labelCompany').innerHTML = '🏢 Company Name';
+            document.getElementById('labelObjective').innerHTML = '🎯 What do you want to know?';
+            document.getElementById('labelIndustry').innerHTML = '🏭 Industry / Sector';
+            document.getElementById('labelLocation').innerHTML = '📍 Location / Country';
+            document.getElementById('company').placeholder = 'e.g., Apple, Tesla';
+            document.getElementById('objective').placeholder = 'e.g., latest products, revenue';
+            document.getElementById('industry').placeholder = 'e.g., pharmaceuticals, perfumes, technology';
+            document.getElementById('location').placeholder = 'e.g., Syria, Saudi Arabia, UAE';
+            document.getElementById('analyzeBtn').innerText = 'Start Analysis';
+            document.getElementById('clearBtn').innerText = 'Clear';
+            document.getElementById('advancedSearchBtn').innerText = '🔍 Search Companies';
+            document.getElementById('historyHeading').innerHTML = '📜 Report History';
+            document.getElementById('statsHeading').innerHTML = '📊 System Statistics';
+            document.body.setAttribute('dir', 'ltr');
+            document.body.style.textAlign = 'left';
+        }
+        
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            if (btn.dataset.lang === lang) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+        
+        localStorage.setItem('lang', lang);
+    }
+
+    function switchLanguage(l) { lang = l; applyLanguage(); }
+    
+    function applyTheme() {
+        if (theme === 'dark') { 
+            document.body.classList.add('dark'); 
+            document.getElementById('themeToggle').innerText = '☀️';
+        } else { 
+            document.body.classList.remove('dark'); 
+            document.getElementById('themeToggle').innerText = '🌙';
+        }
+        localStorage.setItem('theme', theme);
+    }
+    
+    function toggleTheme() { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(); }
+    
+    function showTab(tab) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.getElementById(tab).classList.add('active');
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            if (btn.dataset.tab === tab) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+        if (tab === 'history') loadReports();
+        if (tab === 'stats') loadStats();
+    }
+
+    function displayResults(analysis, sources = [], reportId = null) {
+        currentReportId = reportId;
+        const sentiment = analysis.sentiment || 'neutral';
+        let sentimentText = sentiment === 'positive' ? (lang === 'ar' ? 'إيجابي' : 'Positive') : (sentiment === 'negative' ? (lang === 'ar' ? 'سلبي' : 'Negative') : (lang === 'ar' ? 'محايد' : 'Neutral'));
+        let sentimentColor = sentiment === 'positive' ? 'green' : (sentiment === 'negative' ? 'red' : 'orange');
+        let keyFindingsText = lang === 'ar' ? 'النتائج الرئيسية' : 'Key Findings';
+        let sentimentLabel = lang === 'ar' ? 'تحليل المشاعر' : 'Sentiment';
+        let confidenceLabel = lang === 'ar' ? 'مستوى الثقة' : 'Confidence Level';
+        let recommendationsLabel = lang === 'ar' ? 'التوصيات' : 'Recommendations';
+        let sourcesLabel = lang === 'ar' ? 'المصادر' : 'Sources';
+        let exportLabel = lang === 'ar' ? 'تصدير التقرير' : 'Export Report';
+        
+        let html = `<div class="finding"><strong>📊 ${keyFindingsText}</strong><br>${analysis.key_findings || (lang === 'ar' ? 'لا توجد نتائج' : 'No findings')}</div>
+                    <div class="finding"><strong>🎭 ${sentimentLabel}</strong><br><span style="color:${sentimentColor};font-weight:bold;">${sentimentText}</span><br>${confidenceLabel}: ${analysis.confidence_level || 50}%</div>
+                    <div class="finding"><strong>💡 ${recommendationsLabel}</strong><br>${analysis.recommendations || (lang === 'ar' ? 'لا توجد توصيات' : 'No recommendations')}</div>`;
+        if (sources && sources.length > 0) html += `<div class="finding"><strong>🔗 ${sourcesLabel}</strong><br>${sources.map(s => `<a href="${s}" target="_blank" style="color:#667eea;">${s}</a>`).join('<br>')}</div>`;
+        
+        if (reportId) {
+            html += `<div class="finding"><strong>📁 ${exportLabel}</strong><br>
+                     <div class="flex-buttons">
+                         <button onclick="exportReport('${reportId}', 'json')" style="background:#4ade80;color:#1a1a2e;">📄 JSON</button>
+                         <button onclick="exportReport('${reportId}', 'txt')" style="background:#4ade80;color:#1a1a2e;">📝 TXT</button>
+                         <button onclick="exportReport('${reportId}', 'pdf')" style="background:#4ade80;color:#1a1a2e;">📑 PDF</button>
+                     </div></div>`;
+        }
+        
+        document.getElementById('results').innerHTML = html;
+        document.getElementById('results').classList.remove('hidden');
+    }
+
+    async function exportReport(reportId, format) {
+        window.open(`${API}/api/export/${reportId}/${format}`, '_blank');
+    }
+
+    async function startAnalysis() {
+        const company = document.getElementById('company').value.trim();
+        const objective = document.getElementById('objective').value.trim();
+        if (!company || !objective) { 
+            alert(lang === 'ar' ? 'اسم الشركة والمطلوب مطلوبين' : 'Company and objective required'); 
+            return; 
+        }
+        const btn = document.getElementById('analyzeBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="loader"></span> ' + (lang === 'ar' ? 'جاري المعالجة...' : 'Processing...');
+        const resultsDiv = document.getElementById('results');
+        resultsDiv.classList.remove('hidden');
+        resultsDiv.innerHTML = '<div class="finding">⏳ ' + (lang === 'ar' ? 'جاري المعالجة...' : 'Processing...') + '</div>';
+        try {
+            const response = await fetch(API + '/api/analyze', { 
+                method: 'POST', 
+                headers: { 'Content-Type': 'application/json' }, 
+                body: JSON.stringify({ company, objective, language: lang }) 
+            });
+            const data = await response.json();
+            if (data.task_id) {
+                currentTask = data.task_id;
+                if (interval) clearInterval(interval);
+                interval = setInterval(async () => {
+                    try {
+                        const statusRes = await fetch(API + '/api/status/' + currentTask);
+                        const status = await statusRes.json();
+                        if (status.status === 'completed') {
+                            clearInterval(interval);
+                            const analysis = status.result.analysis || status.result;
+                            const sources = status.result.sources || [];
+                            displayResults(analysis, sources, currentTask);
+                            btn.disabled = false;
+                            btn.innerHTML = lang === 'ar' ? 'ابدأ التحليل' : 'Start Analysis';
+                            loadReports(); 
+                            loadStats();
+                        } else if (status.status === 'failed') {
+                            clearInterval(interval);
+                            resultsDiv.innerHTML = '<div class="finding">❌ ' + (lang === 'ar' ? 'فشل التحليل' : 'Analysis failed') + ': ' + (status.error || 'Unknown') + '</div>';
+                            btn.disabled = false;
+                            btn.innerHTML = lang === 'ar' ? 'ابدأ التحليل' : 'Start Analysis';
+                        } else {
+                            resultsDiv.innerHTML = '<div class="finding">⏳ ' + (lang === 'ar' ? 'جاري المعالجة...' : 'Processing...') + '<br>' + (lang === 'ar' ? 'الشركة' : 'Company') + ': ' + status.company + '</div>';
+                        }
+                    } catch(e) { console.error(e); }
+                }, 2000);
+            }
+        } catch(error) {
+            resultsDiv.innerHTML = '<div class="finding">❌ ' + (lang === 'ar' ? 'خطأ في الاتصال' : 'Connection error') + '</div>';
+            btn.disabled = false;
+            btn.innerHTML = lang === 'ar' ? 'ابدأ التحليل' : 'Start Analysis';
+        }
+    }
+
+    // ================== ADVANCED SEARCH WITH "LOAD MORE" ==================
+    
+    async function advancedSearch(reset = true) {
+        const industry = document.getElementById('industry').value.trim();
+        const location = document.getElementById('location').value.trim();
+        
+        if (!industry || !location) {
+            alert(lang === 'ar' ? 'المجال والموقع مطلوبين' : 'Industry and location required');
+            return;
+        }
+        
+        if (reset) {
+            // Reset pagination state
+            currentIndustry = industry;
+            currentLocation = location;
+            currentStart = 0;
+            allCompanies = [];
+            hasMore = true;
+        }
+        
+        if (isLoading) return;
+        isLoading = true;
+        
+        const btn = document.getElementById('advancedSearchBtn');
+        const resultsDiv = document.getElementById('advancedResults');
+        
+        if (reset) {
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loader"></span> ' + (lang === 'ar' ? 'جاري البحث...' : 'Searching...');
+            resultsDiv.classList.remove('hidden');
+            resultsDiv.innerHTML = '<div class="finding">⏳ ' + (lang === 'ar' ? 'جاري البحث عن شركات...' : 'Searching for companies...') + '</div>';
+        } else {
+            // Show loading at the bottom
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            if (loadMoreBtn) {
+                loadMoreBtn.innerHTML = '<span class="loader"></span> ' + (lang === 'ar' ? 'جاري التحميل...' : 'Loading...');
+                loadMoreBtn.disabled = true;
+            }
+        }
+        
+        try {
+            const response = await fetch(API + '/api/search_companies', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    industry: currentIndustry, 
+                    location: currentLocation, 
+                    limit: currentLimit, 
+                    start: currentStart 
+                })
+            });
+            const data = await response.json();
+            const newCompanies = data.companies || [];
+            
+            if (newCompanies.length > 0) {
+                allCompanies = [...allCompanies, ...newCompanies];
+                hasMore = newCompanies.length === currentLimit;
+                currentStart += newCompanies.length;
+                displayCompanyList();
+            } else if (allCompanies.length === 0) {
+                resultsDiv.innerHTML = '<div class="finding">⚠️ ' + (lang === 'ar' ? 'لا توجد نتائج. جرب مجال أو موقع مختلف' : 'No results found. Try different industry or location') + '</div>';
+            }
+            
+        } catch(error) {
+            console.error(error);
+            if (allCompanies.length === 0) {
+                resultsDiv.innerHTML = '<div class="finding">❌ ' + (lang === 'ar' ? 'خطأ في البحث' : 'Search error') + '</div>';
+            }
+        }
+        
+        isLoading = false;
+        btn.disabled = false;
+        btn.innerHTML = lang === 'ar' ? '🔍 ابحث عن شركات' : '🔍 Search Companies';
+    }
+    
+    function displayCompanyList() {
+        const resultsDiv = document.getElementById('advancedResults');
+        const totalCount = allCompanies.length;
+        const startNum = currentStart - allCompanies.length + 1;
+        const endNum = currentStart;
+        
+        let html = `<div class="finding"><strong>🔍 ${lang === 'ar' ? 'نتائج البحث' : 'Search Results'}</strong><br>
+                    ${lang === 'ar' ? 'المجال' : 'Industry'}: ${currentIndustry}<br>
+                    ${lang === 'ar' ? 'الموقع' : 'Location'}: ${currentLocation}<br>
+                    ${lang === 'ar' ? 'عدد الشركات المعروضة' : 'Showing companies'}: ${startNum} - ${endNum} (${lang === 'ar' ? 'إجمالي' : 'Total'}: ${totalCount})</div>
+                    <div style="margin-top: 15px;"><strong>📋 ${lang === 'ar' ? 'قائمة الشركات' : 'Company List'}:</strong></div>
+                    <div class="companies-container" id="companiesContainer">`;
+        
+        allCompanies.forEach((company, index) => {
+            const safeName = company.replace(/'/g, "\\'");
+            html += `<div class="company-card" onclick='selectCompany("${safeName}")'>
+                        <span class="company-number">${index + 1}.</span>
+                        <span>🏢 ${company}</span>
+                    </div>`;
+        });
+        
+        html += `</div>`;
+        
+        if (hasMore) {
+            html += `<button id="loadMoreBtn" class="btn-more" onclick="advancedSearch(false)">➕ ${lang === 'ar' ? 'عرض المزيد' : 'Load More'}</button>`;
+        } else if (allCompanies.length > 0) {
+            html += `<div style="text-align: center; margin-top: 15px; opacity: 0.7;">✅ ${lang === 'ar' ? 'تم عرض جميع الشركات' : 'All companies loaded'}</div>`;
+        }
+        
+        resultsDiv.innerHTML = html;
+    }
+
+    function selectCompany(companyName) {
+        showTab('analyze');
+        document.getElementById('company').value = companyName;
+        document.getElementById('objective').focus();
+        if (lang === 'ar') {
+            alert(`تم اختيار شركة: ${companyName}\nالآن اكتب المعلومات المطلوبة عن هذه الشركة`);
+        } else {
+            alert(`Selected company: ${companyName}\nNow enter what you want to know about this company`);
+        }
+    }
+
+    async function loadReports() {
+        try {
+            const response = await fetch(API + '/api/reports');
+            const data = await response.json();
+            const reports = data.reports || [];
+            if (reports.length === 0) {
+                document.getElementById('reportsList').innerHTML = '<p style="text-align:center;">' + (lang === 'ar' ? 'لا توجد تقارير بعد' : 'No reports yet') + '</p>';
+                return;
+            }
+            document.getElementById('reportsList').innerHTML = reports.map(r => `
+                <div class="report-item" onclick="viewReport('${r.id}')">
+                    <strong>🏢 ${r.company}</strong><br>
+                    🎯 ${r.objective}<br>
+                    📅 ${new Date(r.timestamp).toLocaleString(lang === 'ar' ? 'ar-SA' : 'en-US')}
+                </div>
+            `).join('');
+        } catch(e) {
+            document.getElementById('reportsList').innerHTML = '<p style="text-align:center;color:red;">' + (lang === 'ar' ? 'خطأ في التحميل' : 'Error loading') + '</p>';
+        }
+    }
+
+    async function viewReport(id) {
+        try {
+            const response = await fetch(API + '/api/reports/' + id);
+            const report = await response.json();
+            showTab('analyze');
+            document.getElementById('company').value = report.company;
+            document.getElementById('objective').value = report.objective;
+            const analysis = report.result.analysis || report.result;
+            const sources = report.result.sources || [];
+            displayResults(analysis, sources, id);
+            document.getElementById('results').classList.remove('hidden');
+        } catch(e) {
+            alert(lang === 'ar' ? 'خطأ في تحميل التقرير' : 'Error loading report');
+        }
+    }
+
+    async function loadStats() {
+        try {
+            const response = await fetch(API + '/api/stats');
+            const stats = await response.json();
+            document.getElementById('statsList').innerHTML = `
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">${stats.total_reports || 0}</div>
+                        <div>${lang === 'ar' ? 'إجمالي التقارير' : 'Total Reports'}</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${stats.unique_companies || 0}</div>
+                        <div>${lang === 'ar' ? 'شركات فريدة' : 'Unique Companies'}</div>
+                    </div>
+                </div>
+            `;
+        } catch(e) {
+            document.getElementById('statsList').innerHTML = '<p style="text-align:center;color:red;">' + (lang === 'ar' ? 'خطأ في التحميل' : 'Error loading') + '</p>';
+        }
+    }
+
+    function clearForm() {
+        document.getElementById('company').value = '';
+        document.getElementById('objective').value = '';
+        document.getElementById('results').classList.add('hidden');
+        if (interval) clearInterval(interval);
+    }
+
+    // Event listeners
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => switchLanguage(btn.dataset.lang)));
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => showTab(btn.dataset.tab)));
+    document.getElementById('analyzeBtn').addEventListener('click', startAnalysis);
+    document.getElementById('clearBtn').addEventListener('click', clearForm);
+    document.getElementById('advancedSearchBtn').addEventListener('click', () => advancedSearch(true));
+    
+    // Initialize
+    applyLanguage();
+    applyTheme();
+    loadReports();
+    loadStats();
+    
+    window.viewReport = viewReport;
+    window.showTab = showTab;
+    window.exportReport = exportReport;
+    window.selectCompany = selectCompany;
+    window.advancedSearch = advancedSearch;
+</script>
+</body>
+</html>
