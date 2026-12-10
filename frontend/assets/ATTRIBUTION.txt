@@ -1,0 +1,8 @@
+Asset: Futuristic Abstract Cityscape with Window Reflections
+Creator: Steve A Johnson
+Source page: https://www.pexels.com/photo/futuristic-abstract-cityscape-with-window-reflections-29791461/
+Original dimensions listed on source page: 7680 x 4320 (8K)
+Downloaded file: market-city-render-8k.jpg
+Use: Decorative visual in the Overview hero, displayed with a CSS crop and subtle motion.
+License: Pexels License. Free use, including commercial projects. Attribution is not required, but this record is retained for provenance.
+License page: https://www.pexels.com/license/

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f5967">
+  <meta name="description" content="OpportunityIQ market intelligence and company research workspace">
+  <title>OpportunityIQ | Market intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="OpportunityIQ home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 10v12l-12 7L4 22V10L16 3Z"/><path d="m10 17 4 4 8-10"/></svg></span>
+        <span class="brand-copy"><strong>Opportunity<span>IQ</span></strong><small>MARKET INTELLIGENCE</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="overview" aria-label="Overview" title="Overview"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg></span><span class="nav-text">Overview</span></button>
+        <button class="nav-item" data-page="discovery" aria-label="Market scanner" title="Market scanner"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span><span class="nav-text">Market scanner</span></button>
+        <button class="nav-item" data-page="pipeline" aria-label="Saved reports" title="Saved reports"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 16h6"/></svg></span><span class="nav-text">Saved reports</span><span class="nav-count" id="pipelineCount">0</span></button>
+        <button class="nav-item" data-page="saved-searches" aria-label="Saved searches" title="Saved searches"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.3"/></svg></span><span class="nav-text">Saved searches</span></button>
+        <button class="nav-item" data-page="evidence" aria-label="Evidence library" title="Evidence library"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg></span><span class="nav-text">Evidence library</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="source-status"><span class="status-dot"></span><span><b>Research sources</b><small id="sourceStatus">Demo mode active</small></span></div>
+      </div>
+    </aside>
+    <button class="sidebar-backdrop hidden" id="sidebarBackdrop" aria-label="Close navigation" tabindex="-1"></button>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Collapse navigation" aria-expanded="true" title="Collapse navigation">☰</button>
+        <div class="breadcrumbs"><span>OpportunityIQ</span><span class="crumb-sep">/</span><b id="currentCrumb">Overview</b></div>
+        <div class="top-actions"><span class="environment-pill"><i></i><span id="environmentLabel">CHECKING SOURCES</span></span><button id="themeToggle" class="icon-button" aria-label="Toggle dark mode">◐</button><button class="help-button" id="helpButton">? <span>Help</span></button></div>
+      </header>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <section class="page active" id="page-overview">
+        <div class="page-intro intro-row"><div class="overview-hero-copy"><div class="eyebrow"><span class="eyebrow-mark"></span>MARKET INTELLIGENCE</div><h1>A clearer view<br>of your market.</h1><p class="lead">Find companies, review their public footprint, and keep source-backed profiles in one place.</p></div><div class="hero-visual" aria-hidden="true"><img src="/assets/market-city-render-8k.jpg" alt="" fetchpriority="high"></div><button class="button button-primary" data-go="discovery"><span>＋</span> Start a company search</button></div>
+        <div class="notice-banner"><span class="notice-icon">i</span><span><b>Early access workspace</b><span>Company details are summarized from public sources. Verify important facts against the linked evidence.</span></span><button class="notice-close" aria-label="Dismiss notice">×</button></div>
+        <div class="section-heading"><div><h2>Research overview</h2><p>Your saved company research</p></div><button class="text-button" data-go="pipeline">View saved reports <span>→</span></button></div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-top"><span>Saved analyses</span><span class="metric-icon icon-blue">▤</span></div><strong id="metricReports">—</strong><small>Reports in your workspace</small></article>
+          <article class="metric-card"><div class="metric-top"><span>Companies researched</span><span class="metric-icon icon-green">◎</span></div><strong id="metricCompanies">—</strong><small>Unique organizations</small></article>
+          <article class="metric-card metric-card-accent"><div class="metric-top"><span>Research status</span><span class="metric-icon icon-amber">◉</span></div><strong id="metricResearch">Ready</strong><small id="metricResearchNote">Set a brief to begin</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel recent-panel"><div class="panel-heading"><div><h2>Recent research</h2><p>Latest company intelligence reports</p></div><button class="icon-button subtle" data-go="pipeline" aria-label="Open pipeline">↗</button></div><div id="recentReports" class="report-list"><div class="empty-state compact"><span class="empty-glyph">▤</span><b>No research saved yet</b><span>Start with a market and a question you want answered.</span><button class="button button-secondary" data-go="discovery">Build your first brief</button></div></div></section>
+          <section class="panel brief-panel"><div class="panel-heading"><div><h2>Company research</h2><p>Question-led public information gathering</p></div><span class="edit-indicator">SOURCES</span></div><div class="brief-summary"><span class="brief-label">REPORT SCOPE</span><b>Research question and company profile</b><span class="brief-label">PROFILE DETAILS</span><b>History, employee count, departments, and public profiles</b><button class="button button-secondary full-button" data-go="discovery">Start company research <span>→</span></button></div></section>
+        </div>
+      </section>
+
+      <section class="page" id="page-discovery">
+        <div class="page-intro intro-row"><div><div class="eyebrow"><span class="eyebrow-mark"></span>MARKET SCANNER</div><h1>Research the companies<br>that matter to you.</h1><p class="lead">Set a sector, geography, and question to build a sourced shortlist.</p></div><button id="refreshOpportunityPageButton" class="button button-secondary">↻ Refresh page</button></div>
+        <div class="discovery-layout">
+          <section class="panel brief-form-panel"><div class="form-title"><span class="step-number">01</span><div><h2>Research brief</h2><p>Set the scope for your search</p></div></div>
+            <form id="discoveryForm">
+              <div class="form-row"><label class="field">Industry or project sector<div class="suggestion-field"><input id="industry" name="industry" autocomplete="off" placeholder="Choose a sector or type your own" aria-describedby="industryHint" aria-autocomplete="list" aria-controls="industrySuggestions" aria-expanded="false" required><div id="industrySuggestions" class="suggestion-menu hidden" role="listbox" aria-label="Suggested industries"></div></div><small id="industryHint">Choose a suggestion or enter any industry or project sector.</small></label><label class="field">Market or geography<div class="suggestion-field"><input id="location" name="location" autocomplete="off" placeholder="Choose a region or type a city" aria-describedby="locationHint" aria-autocomplete="list" aria-controls="locationSuggestions" aria-expanded="false" required><div id="locationSuggestions" class="suggestion-menu hidden" role="listbox" aria-label="Suggested markets and regions"></div></div><small id="locationHint">Choose a suggestion or enter any city, region, or country.</small></label></div>
+              <label class="field">What are you looking to understand?<textarea id="objective" rows="4" placeholder="e.g. Summarize the company's history, employee count, departments, and public LinkedIn or social profiles." required></textarea><small>Your question guides the report. The app does not score the company against your services.</small></label>
+              <div class="form-footer"><span class="privacy-note"><span>◈</span> Searches public information only</span><button id="searchButton" type="submit" class="button button-primary"><span>⌕</span> Find organizations</button></div>
+            </form>
+          </section>
+          <aside class="panel search-guide"><span class="guide-kicker">HOW IT WORKS</span><h3>From a company search<br>to a sourced profile.</h3><div class="guide-step"><i>1</i><span><b>Set the scope</b><small>Choose a sector, geography, and research question.</small></span></div><div class="guide-step"><i>2</i><span><b>Select a company</b><small>Review the available public listing before opening a report.</small></span></div><div class="guide-step"><i>3</i><span><b>Review its profile</b><small>See supported company details and linked sources.</small></span></div><div class="guide-foot">Reports describe available public evidence. They do not assess sales suitability.</div></aside>
+        </div>
+        <section id="searchResultsSection" class="results-section hidden"><div class="section-heading map-heading"><div><h2>Market map</h2><p id="searchMeta">Verified business listings</p></div><div class="map-actions"><span class="result-count" id="resultCount">0 places</span><button id="refreshSearchButton" class="button button-secondary">↻ Refresh results</button><button id="savedSearchesButton" class="button button-secondary">Saved searches</button><button id="saveSearchButton" class="button button-primary">Save search</button></div></div><div class="map-workspace"><div class="map-canvas-wrap"><div id="searchMap" aria-label="Map of discovered businesses"></div><div class="map-legend"><span class="map-legend-pin">●</span><span><b>Verified business</b><small>Open a pin or listing for profile and evidence</small></span></div><div id="mapSearchingOverlay" class="map-search-overlay hidden"><span class="scan-pulse"></span><b>Searching the market</b><span id="scanLabel">Looking for matching businesses</span></div><button id="mapBackButton" class="map-back-button hidden">← Back to map</button></div><aside class="map-side-panel"><div id="placeListView"><div class="map-list-title"><b>Mapped businesses</b><span>Google Maps listings</span></div><div id="placeList" class="place-list"><div class="map-empty">Run a search to plot businesses on the map.</div></div><button id="loadMoreButton" class="button button-secondary full-button hidden">Load more places</button></div><div id="placeDetailView" class="place-detail-view hidden"></div></aside></div></section>
+        <dialog id="saveSearchDialog" class="search-dialog"><form method="dialog" id="saveSearchForm"><h2>Save this market search</h2><p>Keep this snapshot and reopen these same mapped results later.</p><label class="field">Search name<input id="savedSearchName" maxlength="120" required placeholder="e.g. Riyadh data center suppliers"></label><div class="dialog-actions"><button class="button button-secondary" value="cancel">Cancel</button><button class="button button-primary" id="confirmSaveSearch" value="save">Save search</button></div></form></dialog>
+        <dialog id="savedSearchesDialog" class="search-dialog"><div class="saved-dialog-head"><div><h2>Saved searches</h2><p>Reopen a stored map snapshot.</p></div><button class="icon-button" id="closeSavedSearches" aria-label="Close">×</button></div><div id="savedSearchList" class="saved-search-list"></div></dialog>
+      </section>
+
+      <section class="page" id="page-analysis">
+        <div class="page-intro"><button id="analysisBackButton" class="back-link" data-go="pipeline">← Back to pipeline</button><div class="eyebrow"><span class="eyebrow-mark"></span>COMPANY INTELLIGENCE</div><h1 id="analysisTitle">Company profile</h1><p class="lead" id="analysisSubtitle">Public company details and their supporting sources.</p></div>
+        <div id="analysisLoading" class="panel loading-panel hidden"><span class="spinner"></span><div><b>Building the intelligence brief</b><span>Gathering available information and preparing the analysis.</span></div></div>
+        <div id="analysisContent" class="hidden">
+          <div id="demoWarning" class="demo-warning hidden"><span>!</span><div><b>Limited or unverified source coverage</b><small>Confirm company details against the linked primary sources.</small></div></div>
+          <div class="analysis-layout"><section class="panel findings-panel"><div class="panel-heading"><div><span class="panel-overline">COMPANY PROFILE</span><h2>Research findings</h2></div><div class="export-buttons"><a id="exportPdf" class="button button-secondary">PDF</a><a id="exportTxt" class="button button-secondary">TXT</a><a id="exportJson" class="button button-secondary">JSON</a></div></div><p id="analysisObjective" class="analysis-question"></p><div class="profile-section research-answer"><h3>Answer to your research question</h3><p id="researchAnswer" class="finding-copy"></p></div><div class="profile-grid"><article class="profile-section"><h3>Company overview</h3><p id="companySummary" class="finding-copy"></p></article><article class="profile-section"><h3>History</h3><p id="companyHistory" class="finding-copy"></p></article><article class="profile-section"><h3>Employee count</h3><p id="employeeCount" class="finding-copy"></p></article><article class="profile-section"><h3>Departments</h3><ul id="companyDepartments"></ul></article><article class="profile-section"><h3>Social and LinkedIn profiles</h3><ul id="companyProfiles"></ul></article><article class="profile-section"><h3>Other profile facts</h3><ul id="profileFacts"></ul></article><article class="profile-section"><h3>Not found in available sources</h3><ul id="profileUnknowns"></ul></article></div></section><aside class="panel confidence-panel"><span class="panel-overline">EVIDENCE QUALITY</span><div class="confidence-score"><strong id="confidenceValue">—</strong><span>confidence</span></div><div class="confidence-track"><i id="confidenceBar"></i></div><div class="sentiment-row"><span>Evidence sources</span><b id="sourcesReviewed">0</b></div><div class="evidence-note" id="evidenceQualityNote">Confidence reflects source support.</div></aside></div>
+          <section class="panel sources-panel"><div class="panel-heading"><div><span class="panel-overline">TRACEABILITY</span><h2>Evidence and sources</h2></div><span class="source-count" id="sourceCount">0 sources</span></div><div id="analysisSources" class="source-list"></div></section>
+          <div class="review-gate"><div><span class="review-icon">✓</span><span><b>Source review checkpoint</b><small>Verify the company details against the linked evidence.</small></span></div><button id="reviewButton" class="button button-primary">Mark facts reviewed</button></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-pipeline">
+        <div class="page-intro intro-row"><div><div class="eyebrow"><span class="eyebrow-mark"></span>SAVED REPORTS</div><h1>Research worth revisiting.</h1><p class="lead">Company analyses saved to your workspace, ready for review.</p></div><button class="button button-primary" data-go="discovery"><span>＋</span> New research</button></div>
+        <div class="pipeline-toolbar"><div class="filter-tabs"><button class="filter-tab active" data-filter="all">All reports</button><button class="filter-tab" data-filter="source_assisted">Source-assisted</button><button class="filter-tab" data-filter="demo_or_unverified">Demo or unverified</button></div><label class="search-input"><span>⌕</span><input id="pipelineSearch" placeholder="Search organizations"></label></div>
+        <div id="pipelineList" class="pipeline-list"></div>
+      </section>
+
+      <section class="page" id="page-saved-searches">
+        <div class="page-intro intro-row"><div><div class="eyebrow"><span class="eyebrow-mark"></span>SAVED SEARCHES</div><h1>Markets you can return to.</h1><p class="lead">Reopen saved map results without running the search again.</p></div><button class="button button-primary" data-go="discovery"><span>＋</span> Find organizations</button></div>
+        <div id="savedSearchPageList" class="saved-search-page-list"><div class="panel pipeline-empty">Loading saved searches…</div></div>
+      </section>
+
+      <section class="page" id="page-evidence">
+        <div class="page-intro"><div class="eyebrow"><span class="eyebrow-mark"></span>EVIDENCE LIBRARY</div><h1>Keep the trail visible.</h1><p class="lead">Review source links captured in your saved analysis reports.</p></div>
+        <div class="panel evidence-intro"><span class="evidence-symbol">◈</span><div><h2>Source traceability</h2><p>Sources appear when web search and extraction services are configured and return usable material. Demo output does not create source records.</p></div></div>
+        <div id="evidenceList" class="evidence-list"></div>
+      </section>
+
+      <footer class="app-footer"><span>OpportunityIQ <span class="footer-dot">·</span> Early access</span><span>Research support for better human decisions</span></footer>
+    </main>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

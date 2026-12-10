@@ -1,0 +1,184 @@
+/* Averroa inspired palette: deep teal, clear green, charcoal, and warm neutrals. */
+:root {
+  color-scheme: light;
+  --ink: #26333b;
+  --muted: #6d7b80;
+  --line: #dce5e2;
+  --canvas: #f2f6f4;
+  --surface: #ffffff;
+  --nav: #202b34;
+  --nav-soft: #2b3a43;
+  --blue: #0f5967;
+  --blue-soft: #e7f1f0;
+  --teal: #0f5967;
+  --teal-soft: #e7f1f0;
+  --amber: #b27836;
+  --amber-soft: #f7f0e5;
+  --red: #a64e4a;
+  --shadow: 0 2px 10px rgba(28, 52, 57, .055);
+}
+
+body { background: var(--canvas); color: var(--ink); }
+.sidebar { background: var(--nav); box-shadow: 3px 0 18px rgba(18, 35, 40, .1); }
+.brand-mark { background: #65bc7b; border-radius: 9px; }
+.brand-mark svg { stroke: #173c3c; }
+.brand-copy strong span { color: #80d395; }
+.brand-copy small { color: #9eb4b6; }
+.nav-label, .panel-overline, .guide-kicker, .eyebrow { color: #88aaa8; }
+.nav-item { color: #c0cece; }
+.nav-item:hover { background: #2b3a43; color: #fff; }
+.nav-item.active { color: #fff; background: #2b4149; box-shadow: inset 3px 0 #65bc7b; }
+.nav-count { color: #80d395; }
+.source-status { background: #26353e; border-color: #3b4b52; }
+.source-status b { color: #f1f5f4; }
+.source-status small { color: #a8babc; }
+.status-dot { background: #d6ad61; box-shadow: 0 0 0 3px rgba(214, 173, 97, .14); }
+.status-dot.ready { background: #65bc7b; box-shadow: 0 0 0 3px rgba(101, 188, 123, .16); }
+
+.main-area { background: var(--canvas); }
+.topbar { border-color: var(--line); }
+.breadcrumbs { color: #718084; }
+.breadcrumbs b { color: #304047; }
+.environment-pill { border-radius: 5px; border-color: #dce5e2; background: #f9fbfa; color: #53686a; }
+.environment-pill i { background: #65bc7b; }
+.eyebrow { color: #527b7b; }
+.eyebrow-mark { background: #65bc7b; }
+.lead { color: #68797d; }
+h1 { color: #26333b; }
+h1 em { color: #0f5967; }
+.hero-visual img { filter: saturate(.72) hue-rotate(119deg) contrast(1.025); }
+
+#page-overview > .page-intro { background: #213940; border-color: #31535a; }
+#page-overview > .page-intro:after { opacity: .14; background: repeating-linear-gradient(135deg, transparent 0 22px, #82c991 22px 23px, transparent 23px 46px); }
+#page-overview > .page-intro .eyebrow { color: #a9d8b2; }
+#page-overview > .page-intro h1 { color: #f8fbfa; }
+#page-overview > .page-intro .lead { color: #c4d2d1; }
+#page-overview > .page-intro .button-primary { background: #65bc7b; border-color: #65bc7b; color: #173b37; }
+#page-overview > .page-intro .button-primary:hover { background: #7dce8f; }
+
+.notice-banner { border-color: #dce9e2; background: #f7fbf8; color: #526a60; }
+.notice-icon { border-radius: 4px; background: #e7f2e9; color: #397c51; }
+.notice-banner span span { color: #77877e; }
+.notice-close { color: #71847a; }
+.section-heading h2, .panel-heading h2, .form-title h2, .evidence-intro h2 { color: #2b3b40; }
+.section-heading p, .panel-heading p, .form-title p { color: #738184; }
+.metric-card, .panel, .pipeline-toolbar, .pipeline-card, .evidence-group, .saved-search-card { background: var(--surface); border-color: var(--line); }
+.metric-card:before { background: #0f5967; }
+.metric-card:nth-child(2):before { background: #65bc7b; }
+.metric-card:nth-child(3):before { background: #c49a5a; }
+.metric-card > strong { color: #293a40; }
+.metric-icon { border-radius: 5px; }
+.icon-blue { background: #e7f1f0; color: #0f5967; }
+.icon-green { background: #e9f4eb; color: #438d58; }
+.icon-amber { background: #f7f0e5; color: #a87635; }
+.metric-card-accent:before { background: #65bc7b; }
+.metric-card-accent > strong { color: #397e4d; }
+.panel-heading .icon-button.subtle { background: #edf4f2; color: #547471; }
+.report-row { border-color: #e8eeeb; }
+.report-row:hover .report-row-title { color: #0f5967; }
+.report-mini-icon, .empty-glyph { border-radius: 6px; background: #e7f1f0; color: #17606b; }
+.report-row-title { color: #3d4c50; }
+.report-row-sub { color: #758286; }
+.brief-label { color: #63807b; }
+.brief-summary > b { color: #3b4c4e; }
+.edit-indicator { border-color: #dce5e2; background: #f2f7f5; color: #56716d; }
+
+.button { border-radius: 5px; }
+.button-primary { background: #0f5967; color: #fff; box-shadow: 0 4px 12px rgba(15, 76, 92, .14); }
+.button-primary:hover { background: #0b4753; box-shadow: 0 5px 14px rgba(15, 76, 92, .2); }
+.button-secondary { background: #fff; border-color: #d6e1de; color: #3f5558; }
+.button-secondary:hover { background: #f6faf8; border-color: #b8ceca; }
+.text-button, .back-link { color: #0f5967; }
+.sidebar-toggle, .mobile-menu, .icon-button, .help-button { border-color: #d6e1de; color: #4a6264; }
+.button:focus-visible, .sidebar-toggle:focus-visible, .mobile-menu:focus-visible, .nav-item:focus-visible { outline: 2px solid #65bc7b; outline-offset: 2px; }
+
+.step-number { border-color: #d5e5df; background: #f0f7f3; color: #17606b; }
+.field { color: #46595c; }
+.field input, .field textarea, .search-input input { border-color: #d6e1de; border-radius: 5px; background: #fff; color: #2e3e42; }
+.field input:focus, .field textarea:focus, .search-input input:focus { border-color: #4c9a89; box-shadow: 0 0 0 3px rgba(101, 188, 123, .14); }
+.field input::placeholder, .field textarea::placeholder { color: #98a5a5; }
+.field small, .privacy-note { color: #7c8989; }
+.form-title, .form-footer { border-color: #e8eeeb; }
+.search-guide { background: #213940; border-color: #31535a; }
+.search-guide h3 { color: #f8fbfa; }
+.guide-kicker { color: #a9d8b2; }
+.guide-step { border-color: #39565a; }
+.guide-step i { background: #2d4b50; color: #8fd59d; }
+.guide-step small { color: #c4d2d1; }
+.guide-foot { border-color: #42615b; background: #2c4744; color: #dcebe1; }
+
+.map-workspace { border-color: #d9e3df; }
+.map-canvas-wrap { background: #e9f0ed; }
+.map-side-panel { border-color: #dce5e2; }
+.map-list-title { border-color: #e8eeeb; }
+.place-row { border-color: #e3ebe7; }
+.place-row:hover { border-color: #b6d2c4; background: #f6faf7; }
+.map-legend { border-color: #dce5e2; }
+.company-map-icon span { background: #0f5967; box-shadow: 0 3px 9px rgba(21, 64, 69, .25), 0 0 0 3px rgba(101, 188, 123, .18); }
+.company-map-icon.is-selected span { background: #65bc7b; color: #173b37; box-shadow: 0 3px 10px rgba(28, 76, 51, .22), 0 0 0 5px rgba(101, 188, 123, .24); }
+.scan-pulse { border-color: #0f5967; }
+.scan-pulse:before, .scan-pulse:after { border-color: #65bc7b; }
+.map-search-overlay { border-color: #d3e2dc; }
+
+.profile-section { border-color: #e3ebe7; }
+.profile-section h3 { color: #577672; }
+.analysis-question { border-left-color: #65bc7b; background: #eff7f1; color: #526962; }
+.profile-section .finding-copy { color: #46575a; }
+.confidence-score strong { color: #0f5967; }
+.confidence-track { background: #e6eeea; }
+.confidence-track i { background: #65bc7b; }
+.evidence-note { color: #7a8786; }
+.source-item { border-color: #e8eeeb; }
+.source-type { background: #e7f1f0; color: #17606b; }
+.source-item a, .inline-source-ref { color: #0f5967; }
+.review-gate { border-color: #e9e2d5; background: #fbf8f1; }
+.review-icon { background: #f3ead9; color: #9b723d; }
+.review-gate b { color: #5b5140; }
+.review-gate small { color: #837a68; }
+.demo-warning { border-color: #e7dddd; background: #faf4f3; color: #725451; }
+.demo-warning > span { background: #f2e6e3; }
+
+.filter-tab.active { background: #e7f1f0; color: #105865; }
+.mode-pill { background: #e9f4eb; color: #438052; }
+.mode-pill.demo { background: #f7f0e5; color: #94703b; }
+.source-count, .result-count { background: #e9f1ef; color: #52706e; }
+.delete-item-button { border-color: #e6cecb; color: #9d5149; }
+.leaflet-container { background: #e9f0ed; }
+.leaflet-tile { filter: saturate(.72) hue-rotate(4deg) contrast(1.015); }
+.leaflet-control-zoom a { color: #0f5967 !important; }
+.leaflet-control-attribution { color: #697978 !important; }
+.leaflet-tooltip { border-color: #d6e1de !important; color: #33464a !important; }
+
+body.dark {
+  --ink: #e8efed; --muted: #b1c0bd; --line: #35474a; --canvas: #172326; --surface: #202f32;
+  --nav: #172328; --nav-soft: #2a3d40; --blue: #81c99a; --blue-soft: #253b3a;
+  --teal: #81c99a; --teal-soft: #253b3a; --amber: #d2ae72; --amber-soft: #40382b;
+  --shadow: 0 3px 14px rgba(0, 0, 0, .22);
+}
+body.dark .main-area { background: var(--canvas); }
+body.dark .topbar { border-color: #35474a; }
+body.dark .breadcrumbs b, body.dark h1, body.dark .section-heading h2, body.dark .panel-heading h2, body.dark .form-title h2, body.dark .evidence-intro h2 { color: #e8efed; }
+body.dark .environment-pill { background: #253538; border-color: #45585a; color: #c3d6cf; }
+body.dark .metric-card, body.dark .panel, body.dark .pipeline-toolbar, body.dark .pipeline-card, body.dark .evidence-group, body.dark .saved-search-card { background: var(--surface); border-color: var(--line); color: var(--ink); }
+body.dark .metric-card > strong, body.dark .pipeline-main b { color: #edf4f1; }
+body.dark .field { color: #cfddda; }
+body.dark .field input, body.dark .field textarea, body.dark .search-input input { background: #19282b; border-color: #45585a; color: #e8efed; }
+body.dark .notice-banner, body.dark .review-gate, body.dark .demo-warning { background: #2a3835; border-color: #4b5c50; color: #dce8df; }
+body.dark .notice-banner span span, body.dark .review-gate small, body.dark .demo-warning small { color: #bbc9c1; }
+body.dark .profile-section, body.dark .source-item { background: #202f32; border-color: #35474a; }
+body.dark .profile-section h3, body.dark .profile-section ul, body.dark .finding-copy { color: #d4dfdc; }
+body.dark .analysis-question { background: #2a3c3a; color: #d7e5df; border-left-color: #65bc7b; }
+body.dark .source-item a, body.dark .inline-source-ref { color: #8bcfa0; }
+body.dark .map-workspace, body.dark .map-side-panel { background: var(--surface); border-color: var(--line); }
+body.dark .map-legend { background: #202f32ed; border-color: #45585a; }
+body.dark .map-legend b { color: #e8efed; }
+body.dark .map-legend small { color: #c0ceca; }
+body.dark .map-search-overlay { background: #202f32ee; border-color: #45585a; }
+body.dark .map-search-overlay b { color: #e8efed; }
+body.dark .map-search-overlay > span:last-child { color: #c0ceca; }
+body.dark .company-map-icon span { background: #147284; }
+body.dark .company-map-icon.is-selected span { background: #65bc7b; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
